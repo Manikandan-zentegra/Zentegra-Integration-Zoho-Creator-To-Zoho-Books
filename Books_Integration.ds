@@ -1,0 +1,1459 @@
+/*
+ * Author       : maniapplicationlogin
+ * Generated on : 27-Apr-2026 17:14:57
+ * Version      : 1.0
+ */
+ application "Books Integration"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Customer
+		{
+			success message = "Customer Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = name
+				displayname = "Customer Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Customer_Email
+			(
+    			type = email
+				displayname = "Customer Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Customer_Phone
+			(
+    			type = phonenumber
+				displayname = "Customer Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Company_Name
+			(
+    			type = text
+				displayname = "Company Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Invoice_Form
+		{
+			displayname = "Invoice Form"
+			success message = "Invoice Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Name
+			(
+    			type = name
+				displayname = "Customer Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Customer_Email
+			(
+    			type = email
+				displayname = "Customer Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Custromer_Phone
+			(
+    			type = phonenumber
+				displayname = "Custromer Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			GST_Number
+			(
+    			type = text
+				displayname = "GST Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Order_ID
+			(
+    			type = text
+				displayname = "Order ID "
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Invoice_Date
+			(
+    			type = date
+				displayname = "Invoice Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Item_Price
+			(
+				type = grid
+				displayname = "Item Price"
+				Items
+				(
+					type = picklist	
+					values  = Items.ID
+    				displayformat = [Item_Name]
+					sortorder = ascending
+					width = medium
+				)
+				Quantity
+				(
+					type = number
+					width = medium
+				)
+				Price
+				(
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section2
+			(
+				type = section
+				displayname = ""
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Total_Amount
+			(
+				displayname = "Total Amount"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Items
+		{
+			success message = "Item Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Item_Name
+			(
+    			type = text
+				displayname = "Item Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Selling_Price
+			(
+				displayname = "Selling Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Accounts
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Sales","Advance Tax","Employee Tax","Prepaid Expenses","Shipping Charge"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Item_Description
+			(
+    			type = textarea
+				displayname = "Item Description"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Purchase_Details
+			(
+				type = section
+				displayname = "Purchase Details"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			Cost_Price
+			(
+				displayname = "Cost Price"
+				type = INR
+				format = commadotindian
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Account
+			(
+				type = picklist
+				displayname = "Account "
+				maxchar = 100
+				values = {"Cost Of Goods Sold","Job Costing","Labor","Materials"}
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Vendors
+		{
+			success message = "Vendor Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Supplier_Name
+			(
+    			type = name
+				displayname = "Supplier Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Invoices
+		{
+			displayName = "All Invoices"
+			show all rows from Invoice_Form    
+			(
+				Customer_Name  as "Customer Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Customer_Email as "Customer Email"
+				Custromer_Phone as "Custromer Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				GST_Number as "GST Number"
+				Item_Price.Items as "Item Price"
+				Invoice_Date as "Invoice Date"
+				Total_Amount as "Total Amount"
+				Order_ID as "Order ID "
+			)
+		}
+		default list All_Customers
+		{
+			displayName = "All Customers"
+			show all rows from Customer    
+			(
+				Customer_Name  as "Customer Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Customer_Email as "Customer Email"
+				Customer_Phone as "Customer Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Company_Name as "Company Name"
+			)
+		}
+		default list All_Vendors
+		{
+			displayName = "All Vendors"
+			show all rows from Vendors    
+			(
+				Supplier_Name  as "Supplier Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+			)
+		}
+		default list All_Items
+		{
+			displayName = "All Items"
+			show all rows from Items    
+			(
+				Item_Name as "Item Name"
+				Selling_Price as "Selling Price"
+				Accounts
+				Cost_Price as "Cost Price"
+				Account as "Account "
+				Item_Description as "Item Description"
+			)
+		}
+	}
+
+
+
+
+		workflow
+		{
+		form
+		{
+			Integrate_To_Zoho_Books as "Integrate To Zoho Books"
+			{
+				type =  form
+				form = Invoice_Form
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											lineItemsList = List();
+										ipri = input.Item_Price;
+										// 1. Iterate through your Subform
+										for each  data in ipri
+										{
+											// Fetch item details from your 'Items' lookup form
+											item_rec = Items[Item_Name == data.Items.Item_Name];
+											rowMap = Map();
+											// Use the exact Link Names from your form (no asterisks)
+											rowMap.put("name",item_rec.Item_Name);
+											rowMap.put("quantity",data.Quantity);
+											rowMap.put("rate",item_rec.Selling_Price);
+											lineItemsList.add(rowMap);
+										}
+										// 2. Build the Invoice Map
+										invoiceMap = Map();
+										// Ensure this ID is a valid numerical ID from your Books Contacts
+										invoiceMap.put("customer_id","3505422000000049002");
+										invoiceMap.put("date",input.Invoice_Date);
+										invoiceMap.put("order_number",input.Order_ID);
+										invoiceMap.put("line_items",lineItemsList);
+										// 3. Create the record in Zoho Books
+										response = zoho.books.createRecord("Invoices","60069678167",invoiceMap,"zoho_books_connection123");
+										info response;
+						)
+					}
+				}
+
+			}
+			Integrate_The_Customer_De as "Integrate_The_Customer_Details_To_Books"
+			{
+				type =  form
+				form = Customer
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get_org = zoho.books.getOrganizations("zoho_books_connection123");
+										info "org details: " + get_org;
+										// 1. Initialize Contact Map
+										contactMap = Map();
+										contactMap.put("contact_name",input.Customer_Name);
+										contactMap.put("company_name",input.Customer_Name);
+										// 2. GST Logic: If the GST field is empty or mathematically invalid, set as unregistered
+										// This prevents the "Code 2: Invalid GST" error from stopping your script
+										// if(input.GST_Number != null)
+										// {
+										// 	contactMap.put("gst_registration_number",input.GST_Number);
+										// 	//     contactMap.put("place_of_contact", "KA");
+										// 	// 	contactMap.put("gst_treatment", "business_gst");
+										// }
+										// else
+										// {
+										// 	contactMap.put("gst_treatment","unregistered_business");
+										// }
+										// 3. Contact Person (Essential for Email/Phone)
+										cpMap = Map();
+										cpMap.put("first_name",input.Customer_Name);
+										// Or split if you have First/Last fields
+										cpMap.put("email",input.Customer_Email);
+										cpMap.put("phone",input.Customer_Phone);
+										cpMap.put("is_primary_contact",true);
+										cpList = List();
+										cpList.add(cpMap);
+										contactMap.put("contact_persons",cpList);
+										// 4. Create Record in Zoho Books
+										// Using your verified Org ID from the screenshot
+										response = zoho.books.createRecord("Contacts","60069678167",contactMap,"zoho_books_connection123");
+										info "New response : " + response;
+						)
+					}
+				}
+
+			}
+			Date_Rules as "Date Rules"
+			{
+				type =  form
+				form = Invoice_Form
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Invoice_Date = zoho.currentdate;
+						)
+					}
+				}
+
+			}
+			Calculate_The_Price1 as "Calculate The Price"
+			{
+				type =  form
+				form = Invoice_Form
+
+				record event = on add or edit
+
+				on user input of Item_Price.Quantity
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// 1. Initialize total
+										tot_amo = 0.0;
+										// 2. Loop through all rows in the subform
+										for each  data in input.Item_Price
+										{
+											// Fetch the item details for the specific row being looped (data)
+											// We match the item name from your Items form
+											item_record = Items[Item_Name == data.Items.Item_Name];
+											if(data.Items != null && data.Quantity != null)
+											{
+												// Calculate the price for THIS specific row (data)
+												data.Price=data.Quantity * item_record.Selling_Price;
+												// Add THIS row's price to the running total
+												tot_amo = tot_amo + data.Price;
+											}
+											else
+											{
+												data.Price=null;
+											}
+										}
+										// 3. Update the main form field after the loop finishes
+										input.Total_Amount = tot_amo;
+						)
+					}
+				}
+
+			}
+			Reduce_the_price_in_total as "Reduce the price in total"
+			{
+				type =  form
+				form = Invoice_Form
+
+				record event = on add or edit
+
+				on delete row of Item_Price
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// 1. Initialize a variable to 0
+										runningTotal = 0.0;
+										def = row.Price;
+										// 2. Loop through the rows that remain in the subform
+										// Replace 'Item_Price' with your subform's Link Name
+										for each  def in input.Item_Price
+										{
+											// Check if the price is not empty
+											if(row.Price != null)
+											{
+												runningTotal = runningTotal + row.Price;
+											}
+										}
+										// 3. Update the total field in the main form
+										input.Total_Amount = runningTotal;
+						)
+					}
+				}
+
+			}
+			Integration_To_Books as "Integration_To_Books"
+			{
+				type =  form
+				form = Items
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// 1. Initialize the Item Map (Flat structure, no nested lists)
+										itemMap = Map();
+										// Standard Item Fields
+										itemMap.put("name",input.Item_Name);
+										itemMap.put("description",input.Item_Description);
+										itemMap.put("rate",input.Selling_Price);
+										// The price you sell at
+										itemMap.put("purchase_rate",input.Cost_Price);
+										// The price you buy at
+										itemMap.put("description",input.Item_Description);
+										// 2. Account Mapping (Required by Zoho Books)
+										// You must specify which accounts these transactions hit. 
+										// Usually 'Sales' for income and 'Cost of Goods Sold' for expense.
+										// itemMap.put("account_id", "Your_Income_Account_ID"); 
+										// itemMap.put("purchase_account_id", "Your_Expense_Account_ID");
+										// 3. Create Record in Zoho Books
+										// Using your Org ID: 60069678167
+										response = zoho.books.createRecord("Items","60069678167",itemMap,"zoho_books_connection123");
+										info "New response : " + response;
+						)
+					}
+				}
+
+			}
+			Update_Integration_To_Boo as "Update_Integration_To_Books"
+			{
+				type =  form
+				form = Customer
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											get_org = zoho.books.getOrganizations("zoho_books_connection123");
+										info "org details: " + get_org;
+										// 1. Initialize Contact Map
+										contactMap = Map();
+										contactMap.put("contact_name",input.Customer_Name);
+										contactMap.put("company_name",input.Customer_Name);
+										// 2. GST Logic: If the GST field is empty or mathematically invalid, set as unregistered
+										// This prevents the "Code 2: Invalid GST" error from stopping your script
+										// if(input.GST_Number != null)
+										// {
+										// 	contactMap.put("gst_registration_number",input.GST_Number);
+										// 	//     contactMap.put("place_of_contact", "KA");
+										// 	// 	contactMap.put("gst_treatment", "business_gst");
+										// }
+										// else
+										// {
+										// 	contactMap.put("gst_treatment","unregistered_business");
+										// }
+										// 3. Contact Person (Essential for Email/Phone)
+										cpMap = Map();
+										cpMap.put("first_name",input.Customer_Name);
+										// Or split if you have First/Last fields
+										cpMap.put("email",input.Customer_Email);
+										cpMap.put("phone",input.Customer_Phone);
+										cpMap.put("is_primary_contact",true);
+										cpList = List();
+										cpList.add(cpMap);
+										contactMap.put("contact_persons",cpList);
+										// 4. Create Record in Zoho Books
+										// Using your verified Org ID from the screenshot
+										response = zoho.books.updateRecord("Contacts","60069678167","3505422000000049002",contactMap,"zoho_books_connection123");
+										info "New response : " + response;
+						)
+					}
+				}
+
+			}
+			Update_Integration_To_Boo1 as "Update_Integration_To_Books"
+			{
+				type =  form
+				form = Items
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// 1. Initialize the Item Map (Flat structure, no nested lists)
+										itemMap = Map();
+										// Standard Item Fields
+										itemMap.put("name",input.Item_Name);
+										itemMap.put("description",input.Item_Description);
+										itemMap.put("rate",input.Selling_Price);
+										// The price you sell at
+										itemMap.put("purchase_rate",input.Cost_Price);
+										// The price you buy at
+										itemMap.put("description",input.Item_Description);
+										// 2. Account Mapping (Required by Zoho Books)
+										// You must specify which accounts these transactions hit. 
+										// Usually 'Sales' for income and 'Cost of Goods Sold' for expense.
+										// itemMap.put("account_id", "Your_Income_Account_ID"); 
+										// itemMap.put("purchase_account_id", "Your_Expense_Account_ID");
+										// 3. Create Record in Zoho Books
+										// Using your Org ID: 60069678167
+										response = zoho.books.updateRecord("Items","60069678167","3505422000000050005",itemMap,"zoho_books_connection123");
+										info "New response : " + response;
+						)
+					}
+				}
+
+			}
+			Update_Integration_To_Boo2 as "Update_Integration_To_Books"
+			{
+				type =  form
+				form = Invoice_Form
+
+				record event = on edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											lineItemsList = List();
+										ipri = input.Item_Price;
+										// 1. Iterate through your Subform
+										for each  data in ipri
+										{
+											// Fetch item details from your 'Items' lookup form
+											item_rec = Items[Item_Name == data.Items.Item_Name];
+											rowMap = Map();
+											// Use the exact Link Names from your form (no asterisks)
+											rowMap.put("name",item_rec.Item_Name);
+											rowMap.put("quantity",data.Quantity);
+											rowMap.put("rate",item_rec.Selling_Price);
+											lineItemsList.add(rowMap);
+										}
+										// 2. Build the Invoice Map
+										invoiceMap = Map();
+										// Ensure this ID is a valid numerical ID from your Books Contacts
+										invoiceMap.put("customer_id","3505422000000049002");
+										invoiceMap.put("date",input.Invoice_Date);
+										invoiceMap.put("order_number",input.Order_ID);
+										invoiceMap.put("line_items",lineItemsList);
+										// 3. Create the record in Zoho Books
+										response = zoho.books.updateRecord("Invoices","60069678167","3505422000000054001",invoiceMap,"zoho_books_connection123");
+										info response;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+
+	connections
+	{
+		zoho_books_connection123
+		(
+			displayname = "Zoho Books Connection123"
+			auth per env = true
+			connector = zohobooks
+			permissions = {"all_operations","create_account","create_bill","create_credit_note","create_custom_module_record","create_customer","create_customer_payment","create_expense","create_invoice","create_item","create_journal","create_location","create_purchase_order","create_quote","create_recurring_bill","create_recurring_expense","create_retainer_invoice","create_sales_order","create_vendor","create_vendor_credit","create_vendor_payment","delete_bill","delete_credit_note","delete_customer","delete_customer_payment","delete_expense","delete_invoice","delete_item","delete_journal","delete_purchase_order","delete_quote","delete_recurring_bill","delete_recurring_expense","delete_retainer_invoice","delete_sales_order","delete_vendor_credit","delete_vendor_payment","get_account","get_all_accounts","get_all_bills","get_all_credit_notes","get_all_currencies","get_all_custom_module_records","get_all_custom_modules","get_all_customer_payments","get_all_customers","get_all_expenses","get_all_invoices","get_all_items","get_all_journals","get_all_locations","get_all_organizations","get_all_projects","get_all_purchase_accounts","get_all_purchase_orders","get_all_quotes","get_all_recurring_bills","get_all_recurring_expenses","get_all_retainer_invoices","get_all_sales_accounts","get_all_sales_orders","get_all_states","get_all_stock_accounts","get_all_tax_authorities","get_all_taxes","get_all_tds_taxes","get_all_vendor_credits","get_all_vendor_payments","get_all_vendors","get_bill","get_credit_note","get_custom_module_record","get_customer","get_customer_payment","get_expense","get_invoice","get_item","get_journal","get_purchase_order","get_quote","get_recurring_bill","get_recurring_expense","get_retainer_invoice","get_sales_order","get_vendor","get_vendor_credit","get_vendor_payment","search_bills","search_customer_payments","search_customers","search_expenses","search_invoices","search_items","search_journals","search_purchase_orders","search_quotes","search_recurring_bills","search_recurring_expenses","search_sales_orders","search_vendor_credits","search_vendor_payments","search_vendors","sync_customers","sync_invoices","sync_items","sync_purchase_orders","sync_quotes","sync_sales_orders","sync_vendors","update_account","update_bill","update_credit_note","update_custom_module_record","update_customer","update_customer_payment","update_expense","update_invoice","update_item","update_journal","update_location","update_purchase_order","update_quote","update_recurring_bill","update_recurring_expense","update_retainer_invoice","update_sales_order","update_vendor","update_vendor_credit","update_vendor_payment"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Customer
+			{
+				label placement = left
+			}
+			form Invoice_Form
+			{
+				label placement = left
+			}
+			form Items
+			{
+				label placement = left
+			}
+			form Vendors
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Invoices
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_Email as "Customer Email"
+								Custromer_Phone as "Custromer Phone"
+								Item_Price.Items as "Item Price"
+								Invoice_Date as "Invoice Date"
+								Total_Amount as "Total Amount"
+								Order_ID as "Order ID "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_Email as "Customer Email"
+								Custromer_Phone as "Custromer Phone"
+								GST_Number as "GST Number"
+								Item_Price.Items as "Item Price"
+								Invoice_Date as "Invoice Date"
+								Total_Amount as "Total Amount"
+								Order_ID as "Order ID "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Customers
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_Email as "Customer Email"
+								Customer_Phone as "Customer Phone"
+								Company_Name as "Company Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Customer_Name as "Customer Name"
+								Customer_Email as "Customer Email"
+								Customer_Phone as "Customer Phone"
+								Company_Name as "Company Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Vendors
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Supplier_Name as "Supplier Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Supplier_Name as "Supplier Name"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Items
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Item_Name as "Item Name"
+								Selling_Price as "Selling Price"
+								Accounts
+								Cost_Price as "Cost Price"
+								Account as "Account "
+								Item_Description as "Item Description"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Item_Name as "Item Name"
+								Selling_Price as "Selling Price"
+								Accounts
+								Cost_Price as "Cost Price"
+								Account as "Account "
+								Item_Description as "Item Description"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				systemcomponent
+				{
+					type = localization
+					displayname = "Language Selection"
+					icon = "education-language"
+				}
+				systemcomponent
+				{
+					type = connection
+					displayname = "Integrations"
+					icon = "tech-2-connection"
+				}
+				form  Vendors
+				{
+					icon = "shopping-shop-location"
+				}
+				report All_Vendors
+				{
+					icon = "tech-desktop"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Customers
+				{
+					displayname = "Customers"
+					icon = "shopping-mobile-card"
+					form  Customer
+					{
+						icon = "business-business-contact-89"
+					}
+					report All_Customers
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Items
+				{
+					displayname = "Items"
+					icon = "design-2-selection"
+					form  Items
+					{
+						icon = "design-2-selection"
+					}
+					report All_Items
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Invoices
+				{
+					displayname = "Invoices"
+					icon = "shopping-receipt"
+					form  Invoice_Form
+					{
+						icon = "shopping-receipt-list-42"
+					}
+					report All_Invoices
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Customer
+			{
+				label placement = auto
+			}
+			form Invoice_Form
+			{
+				label placement = auto
+			}
+			form Items
+			{
+				label placement = auto
+			}
+			form Vendors
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Customer
+			{
+				label placement = auto
+			}
+			form Invoice_Form
+			{
+				label placement = auto
+			}
+			form Items
+			{
+				label placement = auto
+			}
+			form Vendors
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
